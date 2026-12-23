@@ -32,9 +32,14 @@ const productSchema={
 }
 const Product=mongoose.model("Product",productSchema)
 
-app.post('/addproduct',async(req,res)=>{
-   const prod=await Product.create(req.body)
-   res.json(prod)
+app.post('/addproduct', async (req, res) => {
+    try {
+        const product = new Product(req.body)
+        await product.save()
+        res.status(201).json(product)
+    } catch (err) {
+        res.status(500).json({ message: err.message })
+    }
 })
 
 app.get('/addproducts',async(req, res)=>{
